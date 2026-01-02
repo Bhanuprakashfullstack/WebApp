@@ -1,5 +1,11 @@
-using WebApp.Extension;
+
+using Microsoft.AspNetCore.Authentication;
+
+using WebApp;
+using WebApp.Service;
 using WebApp.Middleware;
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,23 +16,38 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+
+builder.Services.AddSingleton<IAuthenticateService, Authenticationservice>();
+
 var app = builder.Build();
+
+app.UseMiddleware<AuthenticationMiddelware>();
+
+
 
 
 //app.UseMiddleware<HttpcontextMiddleware>();
 
+
+//builder.Services.AddSingleton<IAuthenticationService, AuthenticationService>();
+
+
+
+//app.UseMiddleware<AuthenticationMiddleware>();
+
 //1st Middleware
-app.UseHttpcontextMiddlewareDemo();
+//app.UseHttpcontextMiddlewareDemo();
 
 //2nd Middleware
-app.UseLoggingMiddlewareDemo();
+
+
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+//if (app.Environment.IsDevelopment())
+//{
+//    app.UseSwagger();
+//    app.UseSwaggerUI();
+//}
 
 app.UseHttpsRedirection();
 
